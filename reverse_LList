@@ -1,0 +1,30 @@
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+def reverse_llist(list1):
+    if  list1 is None or list1.next is None:
+        return list1
+    
+    prev, cur = None, list1
+    while cur:
+        temp = cur.next
+        cur.next = prev
+        prev = cur
+        cur = temp
+
+    return prev
+
+list1 = ListNode(1)
+list1.next = ListNode(2)
+list1.next.next = ListNode(3)
+list1.next.next.next = ListNode(4)
+list1.next.next.next.next = ListNode(5)
+
+res = reverse_llist(list1)
+l = []
+while res:
+    l.append(res.val)
+    res = res.next
+print(l)
